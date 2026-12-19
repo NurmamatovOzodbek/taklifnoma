@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taklifnoma</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (script), Cinzel / Cormorant Garamond (editorial serif), Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-deep: #0b1f2b;
+      --navy-mid: #102b3a;
+      --navy-light: #163a4d;
+      --gold-light: #f3e5ab;
+      --gold-mid: #d4af37;
+      --gold-dark: #b8860b;
+      --ivory: #f8f6f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #162632 0%, #091117 65%, #05090d 100%);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Gold foil gradient text */
+    .gold-text {
+      background: linear-gradient(135deg,
+          #fff2c6 0%,
+          #e4c368 25%,
+          #d4af37 50%,
+          #f3e5ab 75%,
+          #b8860b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmerText 7s linear infinite;
+    }
+
+    @keyframes goldShimmerText {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    /* 9:16 Vertical Invitation Card */
+    .invitation-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 16px;
+      transition: padding 0.3s ease;
+    }
+
+    .invitation-stage.recording-mode {
+      padding: 0;
+      gap: 0;
+    }
+
+    .card-9-16 {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 9 / 16;
+      max-height: 92vh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 45%, var(--navy-light) 100%);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(212, 175, 55, 0.25),
+        inset 0 0 80px rgba(4, 15, 22, 0.65);
+    }
+
+    .recording-mode .card-9-16 {
+      max-height: 100vh;
+      height: 100vh;
+      width: auto;
+      max-width: 100vw;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Subtle watercolor gold blotches */
+    .watercolor {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.26;
+    }
+
+    .wc-1 {
+      width: 65%;
+      height: 36%;
+      top: -6%;
+      right: -12%;
+      background: radial-gradient(circle at 40% 40%, #d4af37 0%, #8f6b14 45%, transparent 72%);
+      animation: wcPulse 10s ease-in-out infinite alternate;
+    }
+
+    .wc-2 {
+      width: 55%;
+      height: 30%;
+      bottom: -5%;
+      left: -14%;
+      background: radial-gradient(circle at 55% 45%, #c9a227 0%, #7d5c10 48%, transparent 72%);
+      animation: wcPulse 12s ease-in-out infinite alternate-reverse;
+    }
+
+    .wc-3 {
+      width: 45%;
+      height: 22%;
+      top: 42%;
+      left: -18%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, transparent 70%);
+      opacity: 0.16;
+    }
+
+    @keyframes wcPulse {
+      0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.22;
+      }
+
+      100% {
+        transform: scale(1.08) translate(-4px, 6px);
+        opacity: 0.32;
+      }
+    }
+
+    /* Canvas for floating gold dust */
+    #goldCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Gentle breathing/swaying floral corners */
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      width: 46%;
+      max-width: 210px;
+      height: auto;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .floral-top-left {
+      top: -2%;
+      left: -2%;
+      transform-origin: top left;
+      animation: floralSwayTop 7s ease-in-out infinite alternate;
+    }
+
+    .floral-bottom-right {
+      bottom: -2%;
+      right: -2%;
+      transform-origin: bottom right;
+      transform: rotate(180deg);
+      animation: floralSwayBottom 7.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floralSwayTop {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      100% {
+        transform: rotate(2.2deg) scale(1.03);
+      }
+    }
+
+    @keyframes floralSwayBottom {
+      0% {
+        transform: rotate(180deg) scale(1);
+      }
+
+      100% {
+        transform: rotate(182.2deg) scale(1.03);
+      }
+    }
+
+    /* Outer thin hairline border inside card */
+    .inner-card-border {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Scene layers */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8% 8%;
+      text-align: center;
+    }
+
+    /* Scene 1: Intro (0 - 3.5s) */
+    .scene-intro {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    .scene-intro.active {
+      opacity: 1;
+    }
+
+    .intro-wreath {
+      position: relative;
+      width: 66%;
+      max-width: 260px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.86);
+      opacity: 0;
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+    }
+
+    .scene-intro.active .intro-wreath {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .intro-ring-spin {
+      position: absolute;
+      inset: 0;
+      animation: slowRotate 26s linear infinite;
+    }
+
+    @keyframes slowRotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Scene 2: Main Content (3.5s+) */
+    .scene-main {
+      justify-content: space-between;
+      padding-top: 9%;
+      padding-bottom: 8.5%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .scene-main.active {
+      opacity: 1;
+    }
+
+    /* Sequential reveal helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-scale.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Event wreath */
+    .event-wreath-wrap {
+      position: relative;
+      width: 46%;
+      max-width: 175px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* Bottom double gold rectangular frame */
+    .double-gold-frame {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      padding: 14px 16px;
+      background: rgba(11, 31, 43, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .double-gold-frame::before,
+    .double-gold-frame::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid #d4af37;
+      transition: box-shadow 0.5s ease;
+    }
+
+    .double-gold-frame::before {
+      inset: 0;
+      border-color: rgba(243, 229, 171, 0.85);
+      animation: borderShimmer 5s ease-in-out infinite alternate;
+    }
+
+    .double-gold-frame::after {
+      inset: 5px;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    @keyframes borderShimmer {
+      0% {
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.12);
+      }
+
+      100% {
+        box-shadow: 0 0 18px rgba(243, 229, 171, 0.28);
+      }
+    }
+
+    /* Corner subtle offset frame accent */
+    .frame-corner-accent {
+      position: absolute;
+      inset: -4px 4px 4px -4px;
+      border: 1px solid rgba(184, 134, 11, 0.45);
+      pointer-events: none;
+    }
+
+    /* Gold divider lines for date block */
+    .date-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+    }
+
+    .date-v-divider {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, #f3e5ab, #d4af37, transparent);
+    }
+
+    /* Controls panel outside the 9:16 card */
+    .controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 430px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(12, 28, 38, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .recording-mode .controls-panel {
+      display: none;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(243, 229, 171, 0.65);
+    }
+
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #0b1f2b;
+      border-color: #f3e5ab;
+      font-weight: 600;
+    }
+
+    /* Exit recording mode floating pill */
+    .exit-record-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 50;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(11, 31, 43, 0.6);
+      color: rgba(248, 246, 240, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .recording-mode .exit-record-btn {
+      opacity: 0.45;
+      pointer-events: auto;
+    }
+
+    .recording-mode .exit-record-btn:hover {
+      opacity: 1;
+    }
+
+    /* Subtle progress bar inside bottom of card during playback */
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(212, 175, 55, 0.12);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .recording-mode .progress-track {
+      opacity: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8860b, #f3e5ab, #d4af37);
+      transition: width 0.2s linear;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Exit Button for Recording Mode -->
+  <button id="exitRecordBtn" class="exit-record-btn" type="button" title="Boshqaruvni ko'rsatish (yoki ESC)">
+    ✕ Chiqish (ESC)
+  </button>
+
+  <main id="stage" class="invitation-stage">
+    <!-- 9:16 Luxury Invitation Card -->
+    <section class="card-9-16" aria-label="Fatxullajon va Ra’noxon taklifnomasi">
+
+      <!-- Watercolor Gold Blotches -->
+      <div class="watercolor wc-1"></div>
+      <div class="watercolor wc-2"></div>
+      <div class="watercolor wc-3"></div>
+
+      <!-- Floating Gold Dust Particles Canvas -->
+      <canvas id="goldCanvas"></canvas>
+
+      <!-- Delicate Inner Hairline Border -->
+      <div class="inner-card-border"></div>
+
+      <!-- Top-Left Floral SVG Corner -->
+      <svg class="floral-corner floral-top-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3e5ab" />
+            <stop offset="50%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#9e7415" />
+          </linearGradient>
+          <radialGradient id="roseBlush" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fff0eb" />
+            <stop offset="65%" stop-color="#e7c6c2" />
+            <stop offset="100%" stop-color="#b99392" />
+          </radialGradient>
+          <radialGradient id="roseBlue" cx="45%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#edf3f8" />
+            <stop offset="65%" stop-color="#a8bccf" />
+            <stop offset="100%" stop-color="#5d7891" />
+          </radialGradient>
+        </defs>
+        <!-- Branches -->
+        <path d="M12 10 C38 45, 58 88, 62 142" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.8" />
+        <path d="M16 14 C65 32, 118 38, 172 28" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.8" />
+        <path d="M22 48 C48 64, 72 86, 86 116" stroke="url(#goldLeaf)" stroke-width="1" opacity="0.65" />
+        <!-- Leaves -->
+        <path d="M110 30 C124 14, 146 14, 158 22 C142 36, 124 38, 110 30 Z" fill="#6f89a0" opacity="0.85" />
+        <path d="M140 24 C158 8, 180 12, 192 22 C174 34, 155 34, 140 24 Z" fill="#4f6b82" opacity="0.85" />
+        <path d="M52 100 C32 108, 22 126, 26 144 C44 134, 56 118, 52 100 Z" fill="#5e7991" opacity="0.82" />
+        <path d="M40 128 C18 142, 14 166, 20 184 C38 170, 46 150, 40 128 Z" fill="#3f596f" opacity="0.88" />
+        <!-- Gold wireframe leaf -->
+        <path d="M84 52 C104 42, 126 52, 134 68 C112 72, 94 68, 84 52 Z" stroke="url(#goldLeaf)" stroke-width="1.1"
+          fill="none" opacity="0.85" />
+        <path d="M56 80 C74 88, 84 106, 82 124 C66 114, 56 98, 56 80 Z" stroke="url(#goldLeaf)" stroke-width="1.1"
+          fill="none" opacity="0.8" />
+        <!-- Blue/Silver Rose -->
+        <g transform="translate(52,32)">
+          <circle r="28" fill="url(#roseBlue)" opacity="0.95" />
+          <path d="M-12,-4 C-6,-18 14,-16 14,0 C14,14 -8,18 -14,4" stroke="#5a758c" stroke-width="1.2" fill="none"
+            opacity="0.65" />
+          <path d="M-6,-2 C-2,-9 8,-8 8,0 C8,7 -4,9 -7,2" stroke="#486175" stroke-width="1.1" fill="none"
+            opacity="0.6" />
+        </g>
+        <!-- Blush Rose -->
+        <g transform="translate(18,74)">
+          <circle r="25" fill="url(#roseBlush)" opacity="0.96" />
+          <path d="M-10,-3 C-5,-14 12,-12 11,1 C10,12 -7,14 -11,3" stroke="#b08281" stroke-width="1.2" fill="none"
+            opacity="0.65" />
+          <path d="M-4,-1 C-1,-6 6,-5 6,0 C6,5 -3,6 -5,1" stroke="#996969" stroke-width="1" fill="none" opacity="0.6" />
+        </g>
+        <!-- Small gold berries -->
+        <circle cx="102" cy="18" r="2.6" fill="url(#goldLeaf)" />
+        <circle cx="112" cy="14" r="2" fill="url(#goldLeaf)" />
+        <circle cx="68" cy="134" r="2.5" fill="url(#goldLeaf)" />
+        <circle cx="76" cy="144" r="1.8" fill="url(#goldLeaf)" />
+        <circle cx="164" cy="36" r="2.2" fill="url(#goldLeaf)" />
+      </svg>
+
+      <!-- Bottom-Right Floral SVG Corner -->
+      <svg class="floral-corner floral-bottom-right" viewBox="0 0 220 220" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 10 C38 45, 58 88, 62 142" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.8" />
+        <path d="M16 14 C65 32, 118 38, 172 28" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.8" />
+        <path d="M22 48 C48 64, 72 86, 86 116" stroke="url(#goldLeaf)" stroke-width="1" opacity="0.65" />
+        <path d="M110 30 C124 14, 146 14, 158 22 C142 36, 124 38, 110 30 Z" fill="#6f89a0" opacity="0.85" />
+        <path d="M140 24 C158 8, 180 12, 192 22 C174 34, 155 34, 140 24 Z" fill="#4f6b82" opacity="0.85" />
+        <path d="M52 100 C32 108, 22 126, 26 144 C44 134, 56 118, 52 100 Z" fill="#5e7991" opacity="0.82" />
+        <path d="M40 128 C18 142, 14 166, 20 184 C38 170, 46 150, 40 128 Z" fill="#3f596f" opacity="0.88" />
+        <path d="M84 52 C104 42, 126 52, 134 68 C112 72, 94 68, 84 52 Z" stroke="url(#goldLeaf)" stroke-width="1.1"
+          fill="none" opacity="0.85" />
+        <path d="M56 80 C74 88, 84 106, 82 124 C66 114, 56 98, 56 80 Z" stroke="url(#goldLeaf)" stroke-width="1.1"
+          fill="none" opacity="0.8" />
+        <g transform="translate(52,32)">
+          <circle r="28" fill="url(#roseBlue)" opacity="0.95" />
+          <path d="M-12,-4 C-6,-18 14,-16 14,0 C14,14 -8,18 -14,4" stroke="#5a758c" stroke-width="1.2" fill="none"
+            opacity="0.65" />
+          <path d="M-6,-2 C-2,-9 8,-8 8,0 C8,7 -4,9 -7,2" stroke="#486175" stroke-width="1.1" fill="none"
+            opacity="0.6" />
+        </g>
+        <g transform="translate(18,74)">
+          <circle r="25" fill="url(#roseBlush)" opacity="0.96" />
+          <path d="M-10,-3 C-5,-14 12,-12 11,1 C10,12 -7,14 -11,3" stroke="#b08281" stroke-width="1.2" fill="none"
+            opacity="0.65" />
+          <path d="M-4,-1 C-1,-6 6,-5 6,0 C6,5 -3,6 -5,1" stroke="#996969" stroke-width="1" fill="none" opacity="0.6" />
+        </g>
+        <circle cx="102" cy="18" r="2.6" fill="url(#goldLeaf)" />
+        <circle cx="112" cy="14" r="2" fill="url(#goldLeaf)" />
+        <circle cx="68" cy="134" r="2.5" fill="url(#goldLeaf)" />
+        <circle cx="76" cy="144" r="1.8" fill="url(#goldLeaf)" />
+      </svg>
+
+      <!-- SCENE 1: INITIALS INTRO (0s - 3.5s) -->
+      <div id="sceneIntro" class="scene scene-intro active">
+        <div class="intro-wreath">
+          <!-- Rotating subtle gold ring -->
+          <svg class="intro-ring-spin" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="106" stroke="url(#goldLeaf)" stroke-width="1.4" opacity="0.9" />
+            <circle cx="120" cy="120" r="100" stroke="#f3e5ab" stroke-width="0.9" opacity="0.6"
+              stroke-dasharray="160 18 90 12" />
+            <circle cx="120" cy="120" r="111" stroke="#b8860b" stroke-width="0.8" opacity="0.55"
+              stroke-dasharray="120 26 140 20" />
+            <!-- Small gold leaves on ring -->
+            <circle cx="120" cy="14" r="3" fill="#f3e5ab" />
+            <circle cx="120" cy="226" r="3" fill="#d4af37" />
+          </svg>
+          <!-- Initials F & R -->
+          <div class="relative z-10 flex flex-col items-center justify-center leading-none">
+            <span class="font-script gold-text text-[68px] sm:text-[74px] drop-shadow-lg -translate-x-5">F</span>
+            <span class="font-serif-editorial gold-text text-[26px] italic my-[-14px]">&amp;</span>
+            <span class="font-script gold-text text-[68px] sm:text-[74px] drop-shadow-lg translate-x-5">R</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: MAIN CONTENT (3.5s+) -->
+      <div id="sceneMain" class="scene scene-main">
+
+        <!-- Top Arabic Blessing -->
+        <div id="elBismillah" class="reveal pt-1">
+          <p class="font-arabic gold-text text-[22px] sm:text-[24px] tracking-wide leading-none drop-shadow">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+        </div>
+
+        <!-- Names -->
+        <div id="elNames" class="reveal flex flex-col items-center justify-center my-1">
+          <h1 class="font-script gold-text text-[48px] sm:text-[54px] leading-[1.05] drop-shadow-md">
+            Fatxullajon
+          </h1>
+          <span class="font-serif-editorial gold-text text-[24px] italic my-[-4px]">&amp;</span>
+          <h2 class="font-script gold-text text-[48px] sm:text-[54px] leading-[1.05] drop-shadow-md">
+            Ra’noxon
+          </h2>
+        </div>
+
+        <!-- Center Gold Wreath with Event Type -->
+        <div id="elEvent" class="reveal-scale event-wreath-wrap">
+          <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="82" stroke="url(#goldLeaf)" stroke-width="1.3" opacity="0.9" />
+            <circle cx="100" cy="100" r="76" stroke="#f3e5ab" stroke-width="0.7" opacity="0.55" />
+            <!-- Delicate wreath leaf accents left & right -->
+            <path d="M24 100 C22 72, 34 46, 56 32" stroke="url(#goldLeaf)" stroke-width="1" opacity="0.75" />
+            <path d="M176 100 C178 128, 166 154, 144 168" stroke="url(#goldLeaf)" stroke-width="1" opacity="0.75" />
+            <circle cx="24" cy="96" r="2.2" fill="#f3e5ab" />
+            <circle cx="32" cy="70" r="2" fill="#d4af37" />
+            <circle cx="48" cy="44" r="2.2" fill="#f3e5ab" />
+            <circle cx="176" cy="104" r="2.2" fill="#f3e5ab" />
+            <circle cx="168" cy="130" r="2" fill="#d4af37" />
+            <circle cx="152" cy="156" r="2.2" fill="#f3e5ab" />
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center px-4">
+            <span id="eventTitle"
+              class="font-script gold-text text-[34px] sm:text-[38px] leading-[1.08] text-center drop-shadow">
+              Nikoh<br />to‘yi
+            </span>
+          </div>
+        </div>
+
+        <!-- Date Block -->
+        <div id="elDate" class="reveal w-full max-w-[300px] mx-auto my-1">
+          <div class="flex items-center justify-center gap-3">
+            <div class="flex-1 flex flex-col items-end">
+              <div class="date-line w-full mb-1.5"></div>
+              <span class="font-serif-editorial text-[#f8f6f0] text-[18px] tracking-wider uppercase">Shanba</span>
+              <div class="date-line w-full mt-1.5"></div>
+            </div>
+
+            <div class="date-v-divider"></div>
+
+            <div class="px-1">
+              <span class="font-serif-editorial gold-text text-[42px] font-semibold leading-none">26</span>
+            </div>
+
+            <div class="date-v-divider"></div>
+
+            <div class="flex-1 flex flex-col items-start">
+              <div class="date-line w-full mb-1.5"></div>
+              <span class="font-serif-editorial text-[#f8f6f0] text-[18px] tracking-wider">18:00</span>
+              <div class="date-line w-full mt-1.5"></div>
+            </div>
+          </div>
+          <p class="font-serif-editorial gold-text text-[19px] tracking-[0.16em] uppercase mt-2">
+            Dekabr 2026
+          </p>
+        </div>
+
+        <!-- Venue -->
+        <div id="elVenue" class="reveal">
+          <p class="font-serif-editorial text-[#f8f6f0] text-[17px] sm:text-[18px] tracking-wide">
+            Manzil: <span class="gold-text font-semibold">«Billur»</span> to‘yxonasi
+          </p>
+        </div>
+
+        <!-- Bottom Double Gold Rectangular Frame -->
+        <div id="elMessage" class="reveal double-gold-frame mt-1">
+          <div class="frame-corner-accent"></div>
+          <p
+            class="font-serif-editorial italic text-[#f8f6f0] text-[14.5px] sm:text-[15.5px] leading-[1.45] relative z-10">
+            Sizlarni quvonchli kunimizda mehmon bo‘lishga va baxtli oilamiz davrasida birga bo‘lishga lutfan taklif
+            etamiz!
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Subtle Playback Progress Bar -->
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Minimal Discreet Controls Outside 9:16 Frame -->
+    <nav class="controls-panel" aria-label="Taklifnoma boshqaruvi">
+      <button id="replayBtn" class="ctrl-btn" type="button">
+        <span>↻</span> Qayta ijro etish
+      </button>
+
+      <button id="recordModeBtn" class="ctrl-btn" type="button" title="Boshqaruv tugmalarini yashirish">
+        <span>⏺</span> Yozib olish rejimi
+      </button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const sceneIntro = document.getElementById('sceneIntro');
+      const sceneMain = document.getElementById('sceneMain');
+      const progressFill = document.getElementById('progressFill');
+
+      const elBismillah = document.getElementById('elBismillah');
+      const elNames = document.getElementById('elNames');
+      const elEvent = document.getElementById('elEvent');
+      const elDate = document.getElementById('elDate');
+      const elVenue = document.getElementById('elVenue');
+      const elMessage = document.getElementById('elMessage');
+
+      const replayBtn = document.getElementById('replayBtn');
+      const recordModeBtn = document.getElementById('recordModeBtn');
+      const exitRecordBtn = document.getElementById('exitRecordBtn');
+
+      const DURATION_MS = 18000;
+      let timers = [];
+      let progressInterval = null;
+      let startTime = 0;
+
+      function clearSequence() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+        if (progressInterval) {
+          clearInterval(progressInterval);
+          progressInterval = null;
+        }
+      }
+
+      function schedule(fn, delay) {
+        timers.push(setTimeout(fn, delay));
+      }
+
+      function resetElements() {
+        sceneIntro.classList.remove('active');
+        sceneMain.classList.remove('active');
+        [elBismillah, elNames, elEvent, elDate, elVenue, elMessage].forEach((el) => {
+          el.classList.remove('show');
+        });
+        progressFill.style.width = '0%';
+      }
+
+      // Smooth cinematic 18-second sequence
+      function playSequence() {
+        clearSequence();
+        resetElements();
+
+        // Force reflow so CSS transitions restart cleanly
+        void sceneIntro.offsetWidth;
+
+        startTime = Date.now();
+        progressInterval = setInterval(() => {
+          const elapsed = Date.now() - startTime;
+          const pct = Math.min(100, (elapsed / DURATION_MS) * 100);
+          progressFill.style.width = pct.toFixed(1) + '%';
+          if (elapsed >= DURATION_MS) {
+            clearInterval(progressInterval);
+            progressInterval = null;
+          }
+        }, 120);
+
+        // 0.0s - 3.5s: Intro wreath with F & R
+        sceneIntro.classList.add('active');
+
+        // 3.5s: Transition to main scene
+        schedule(() => {
+          sceneIntro.classList.remove('active');
+          sceneMain.classList.add('active');
+        }, 3500);
+
+        // Sequential reveals
+        schedule(() => elBismillah.classList.add('show'), 4100);
+        schedule(() => elNames.classList.add('show'), 4800);
+        schedule(() => elEvent.classList.add('show'), 5900);
+        schedule(() => elDate.classList.add('show'), 7000);
+        schedule(() => elVenue.classList.add('show'), 8100);
+        schedule(() => elMessage.classList.add('show'), 9200);
+      }
+
+      replayBtn.addEventListener('click', playSequence);
+
+      // Screen recording clean mode
+      function enterRecordingMode() {
+        stage.classList.add('recording-mode');
+        playSequence();
+      }
+
+      function exitRecordingMode() {
+        stage.classList.remove('recording-mode');
+      }
+
+      recordModeBtn.addEventListener('click', enterRecordingMode);
+      exitRecordBtn.addEventListener('click', exitRecordingMode);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stage.classList.contains('recording-mode')) {
+          exitRecordingMode();
+        }
+      });
+
+      // --- Floating Gold Dust Particles Canvas ---
+      const canvas = document.getElementById('goldCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let w = 0;
+      let h = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.9 + 0.6,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -(Math.random() * 0.35 + 0.12),
+            alpha: Math.random() * 0.65 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function animateParticles(time) {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          const twinkle = 0.55 + 0.45 * Math.sin(time * 0.002 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 229, 171, ${(p.alpha * twinkle).toFixed(3)})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = 'rgba(212, 175, 55, 0.7)';
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        initParticles();
+        requestAnimationFrame(animateParticles);
+        playSequence();
+      });
+    })();
+  </script>
+</body>
+
+</html>
